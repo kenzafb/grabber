@@ -1,0 +1,24 @@
+services:
+  grabber:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_USER: gb
+      POSTGRES_PASSWORD: gbpwd
+      POSTGRES_DB: gbdb
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: gb
+      POSTGRES_PASSWORD: gbpwd
+      POSTGRES_DB: gbdb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gb -d gbdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

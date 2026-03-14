@@ -1,0 +1,7 @@
+grabber.local {
+    reverse_proxy localhost:8000
+}
+
+wp.local {
+    reverse_proxy localhost:8081
+}

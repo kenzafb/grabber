@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Grabber{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg:        #0f1923;
+            --surface:   #162030;
+            --border:    #1e2f42;
+            --accent:    #2563eb;
+            --accent-hl: #3b82f6;
+            --text:      #e2e8f0;
+            --muted:     #64748b;
+            --danger:    #ef4444;
+            --success:   #22c55e;
+            --sidebar-w: 220px;
+            --radius:    6px;
+        }
+        body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+        .sidebar { width: var(--sidebar-w); min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; padding: 0 0 24px; }
+        .sidebar-brand { padding: 24px 20px 20px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+        .sidebar-brand span { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; color: var(--accent-hl); letter-spacing: 0.05em; }
+        .sidebar-brand small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+        .nav-section { padding: 8px 12px 4px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+        .nav-link { display: flex; align-items: center; gap: 10px; padding: 9px 16px; margin: 1px 8px; border-radius: var(--radius); color: #94a3b8; text-decoration: none; font-size: 13.5px; transition: background 0.15s, color 0.15s; }
+        .nav-link:hover { background: var(--border); color: var(--text); }
+        .nav-link.active { background: rgba(37,99,235,0.18); color: var(--accent-hl); font-weight: 500; }
+        .nav-icon { font-size: 15px; width: 18px; text-align: center; }
+        .main { margin-left: var(--sidebar-w); flex: 1; padding: 32px 36px; max-width: 1100px; }
+        .page-header { margin-bottom: 28px; }
+        .page-header h1 { font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+        .page-header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+        .card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--border); }
+        td { padding: 11px 14px; font-size: 13.5px; border-bottom: 1px solid var(--border); color: var(--text); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+        .mono { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500; text-decoration: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.15s; }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-ghost { background: var(--border); color: var(--text); }
+        .btn-danger { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+        input[type="text"] { width: 100%; padding: 9px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.15s; }
+        input[type="text"]:focus { border-color: var(--accent); }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+        .badge-success { background: rgba(34,197,94,0.12); color: var(--success); }
+        .badge-muted { background: var(--border); color: var(--muted); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+        .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+        .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+        .stat-value { font-size: 28px; font-weight: 600; color: var(--text); margin-top: 6px; letter-spacing: -0.03em; }
+        .actions { display: flex; gap: 8px; align-items: center; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>GRABBER</span>
+            <small>Parc informatique</small>
+        </div>
+        <div class="nav-section">Inventaire</div>
+        <a href="/" class="nav-link {% if active == 'home' %}active{% endif %}">
+            <span class="nav-icon">⊞</span> Accueil
+        </a>
+        <a href="/ordis" class="nav-link {% if active == 'ordis' %}active{% endif %}">
+            <span class="nav-icon">▣</span> Ordinateurs
+        </a>
+        <a href="/employees" class="nav-link {% if active == 'employees' %}active{% endif %}">
+            <span class="nav-icon">◈</span> Employés
+        </a>
+        <div class="nav-section" style="margin-top:12px;">Actions</div>
+        <a href="/employee/create" class="nav-link {% if active == 'create' %}active{% endif %}">
+            <span class="nav-icon">+</span> Nouvel employé
+        </a>
+    </aside>
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

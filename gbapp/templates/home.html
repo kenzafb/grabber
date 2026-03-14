@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set active = "home" %}
+{% block title %}Accueil — Grabber{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Tableau de bord</h1>
+    <p>Vue d'ensemble du parc informatique</p>
+</div>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Ordinateurs</div>
+        <div class="stat-value">{{ ordi_count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Employés</div>
+        <div class="stat-value">{{ employee_count }}</div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-title">Accès rapide</div>
+    <div style="display:flex; gap:12px;">
+        <a href="/ordis" class="btn btn-primary">Voir les ordinateurs</a>
+        <a href="/employees" class="btn btn-ghost">Voir les employés</a>
+        <a href="/employee/create" class="btn btn-ghost">Nouvel employé</a>
+    </div>
+</div>
+{% endblock %}

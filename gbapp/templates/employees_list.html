@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set active = "employees" %}
+{% block title %}Employés — Grabber{% endblock %}
+{% block content %}
+<div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-start;">
+    <div>
+        <h1>Employés</h1>
+        <p>{{ employees|length }} employé(s) enregistré(s)</p>
+    </div>
+    <a href="/employee/create" class="btn btn-primary">+ Nouvel employé</a>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Prénom</th><th>Nom</th><th>Ordinateurs</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td class="mono">#{{ employee.id }}</td>
+                <td>{{ employee.first_name }}</td>
+                <td><strong>{{ employee.family_name }}</strong></td>
+                <td>
+                    {% if employee.ordis %}
+                        <span class="badge badge-success">{{ employee.ordis|length }} machine(s)</span>
+                    {% else %}
+                        <span class="badge badge-muted">Aucune</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="/employee/{{ employee.id }}/edit" class="btn btn-ghost" style="padding:5px 10px; font-size:12px;">Modifier</a>
+                        <a href="/employee/{{ employee.id }}/manage" class="btn btn-ghost" style="padding:5px 10px; font-size:12px;">Machines</a>
+                        <a href="/employee/{{ employee.id }}/delete" class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="return confirm('Supprimer cet ordinateur ?')">Supprimer</a>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center; color:var(--muted); padding:32px;">Aucun employé enregistré.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set active = "create" %}
+{% block title %}Nouvel employé — Grabber{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Nouvel employé</h1>
+    <p>Ajouter un employé au système</p>
+</div>
+<div class="card" style="max-width:480px;">
+    <form method="POST" action="/employee/create">
+        <div class="form-group">
+            <label for="first_name">Prénom</label>
+            <input type="text" id="first_name" name="first_name" required autofocus>
+        </div>
+        <div class="form-group">
+            <label for="family_name">Nom de famille</label>
+            <input type="text" id="family_name" name="family_name" required>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+            <button type="submit" class="btn btn-primary">Créer l'employé</button>
+            <a href="/employees" class="btn btn-ghost">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

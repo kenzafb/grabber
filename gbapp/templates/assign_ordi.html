@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set active = "employees" %}
+{% block title %}Machines de {{ employee.first_name }} — Grabber{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Machines de {{ employee.first_name }} {{ employee.family_name }}</h1>
+    <p>Associer ou dissocier des ordinateurs</p>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr><th>Hostname</th><th>CPU</th><th>RAM</th><th>Statut</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for ordi in all_ordis %}
+            <tr>
+                <td><strong>{{ ordi.hostname }}</strong></td>
+                <td>{{ ordi.cpu or '—' }}</td>
+                <td>{{ ordi.ram_size }}</td>
+                <td>
+                    {% if ordi.id in assigned_ordi_ids %}
+                        <span class="badge badge-success">Assigné</span>
+                    {% else %}
+                        <span class="badge badge-muted">Non assigné</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if ordi.id in assigned_ordi_ids %}
+                        <a href="/employee/{{ employee.id }}/remove/{{ ordi.id }}" class="btn btn-danger" style="padding:5px 10px; font-size:12px;">Retirer</a>
+                    {% else %}
+                        <form method="POST" action="/employee/{{ employee.id }}/assign/{{ ordi.id }}" style="display:inline;">
+                            <button type="submit" class="btn btn-primary" style="padding:5px 10px; font-size:12px;">Assigner</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center; color:var(--muted); padding:32px;">Aucun ordinateur disponible.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="/employees" class="btn btn-ghost">← Retour</a>
+{% endblock %}

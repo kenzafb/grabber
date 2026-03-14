@@ -1,0 +1,37 @@
+# === Fichiers générés par grabber.sh ===
+*.cmd
+*.file
+summary.txt
+
+# === Environnement virtuel Python ===
+gbvenv/
+venv/
+env/
+*.egg-info/
+
+# === Cache Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# === Bases de données ===
+*.db
+*.sqlite3
+*.sqlite
+
+# === IDE et éditeurs ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === Logs ===
+*.log
+logs/
+
+# === Fichiers système ===
+.DS_Store
+Thumbs.db

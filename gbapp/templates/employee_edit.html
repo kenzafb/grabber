@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set active = "employees" %}
+{% block title %}Modifier {{ employee.first_name }} — Grabber{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Modifier l'employé</h1>
+    <p>{{ employee.first_name }} {{ employee.family_name }}</p>
+</div>
+<div class="card" style="max-width:480px;">
+    <form method="POST" action="/employee/{{ employee.id }}/edit">
+        <div class="form-group">
+            <label for="first_name">Prénom</label>
+            <input type="text" id="first_name" name="first_name" value="{{ employee.first_name }}" required autofocus>
+        </div>
+        <div class="form-group">
+            <label for="family_name">Nom de famille</label>
+            <input type="text" id="family_name" name="family_name" value="{{ employee.family_name }}" required>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:8px;">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="/employees" class="btn btn-ghost">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

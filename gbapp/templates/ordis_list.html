@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set active = "ordis" %}
+{% block title %}Ordinateurs — Grabber{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Ordinateurs</h1>
+    <p>{{ ordis|length }} machine(s) enregistrée(s)</p>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Hostname</th><th>CPU</th><th>RAM</th><th>OS</th><th>IPv4</th><th>MAC</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ordi in ordis %}
+            <tr>
+                <td><strong>{{ ordi.hostname }}</strong></td>
+                <td>{{ ordi.cpu or '—' }}</td>
+                <td>{{ ordi.ram_size }} {{ ordi.ram_gen }}</td>
+                <td>{{ ordi.os or '—' }}</td>
+                <td class="mono">{{ ordi.ipv4 }}</td>
+                <td class="mono">{{ ordi.mac_adress }}</td>
+                <td>
+                    <div class="actions">
+                        <a href="/ordi/{{ ordi.id }}" class="btn btn-ghost" style="padding:5px 10px; font-size:12px;">Détails</a>
+                        <a href="/ordi/{{ ordi.id }}/delete" class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="return confirm('Supprimer cet ordinateur ?')">Supprimer</a>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:32px;">Aucun ordinateur enregistré.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

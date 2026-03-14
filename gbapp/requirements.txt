@@ -1,0 +1,15 @@
+# === Framework Web ===
+fastapi==0.129.0
+uvicorn[standard]==0.40.0
+
+# === Base de données ===
+sqlmodel==0.0.33
+psycopg[binary]==3.2.3
+
+# === Templates et validation ===
+jinja2==3.1.6
+pydantic==2.12.5
+python-multipart==0.0.20
+
+# === HTTP requests (pour grabber.sh si besoin) ===
+requests==2.32.3

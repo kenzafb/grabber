@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% set active = "ordis" %}
+{% block title %}{{ ordi.hostname }} — Grabber{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{{ ordi.hostname }}</h1>
+    <p>Fiche détaillée de la machine</p>
+</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+
+    <div class="card">
+        <div class="card-title">CPU</div>
+        <table>
+            <tr><td style="color:var(--muted); width:50%">Modèle</td><td style="color:#fff">{{ ordi.cpu or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">CPU ID</td><td style="color:#fff" class="mono">{{ ordi.cpu_id or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Coeurs</td><td style="color:#fff">{{ ordi.cpu_cores_number or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Threads</td><td style="color:#fff">{{ ordi.cpu_threads_number or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Fréq. min</td><td style="color:#fff" class="mono">{{ ordi.cpu_frequency_min or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Fréq. actuelle</td><td style="color:#fff" class="mono">{{ ordi.cpu_frequency_cur or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Fréq. max</td><td style="color:#fff" class="mono">{{ ordi.cpu_frequency_max or '—' }}</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Mémoire & Stockage</div>
+        <table>
+            <tr><td style="color:var(--muted); width:50%">Taille RAM</td><td style="color:#fff">{{ ordi.ram_size or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Type RAM</td><td style="color:#fff">{{ ordi.ram_gen or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Slots RAM</td><td style="color:#fff">{{ ordi.ram_slots_number or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Barrettes installées</td><td style="color:#fff">{{ ordi.ram_number or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">GPU</td><td style="color:#fff">{{ ordi.gpu_model or '—' }}</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Carte mère & Châssis</div>
+        <table>
+            <tr><td style="color:var(--muted); width:50%">Série carte mère</td><td style="color:#fff" class="mono">{{ ordi.mb_serial or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Série châssis</td><td style="color:#fff" class="mono">{{ ordi.chassis_serial or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Adresse MAC</td><td style="color:#fff" class="mono">{{ ordi.mac_adress or '—' }}</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Réseau</div>
+        <table>
+            <tr><td style="color:var(--muted); width:50%">IPv4</td><td style="color:#fff" class="mono">{{ ordi.ipv4 or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Routage</td><td style="color:#fff" class="mono" style="font-size:11px; word-break:break-all;">{{ ordi.routing or '—' }}</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Système</div>
+        <table>
+            <tr><td style="color:var(--muted); width:50%">OS</td><td style="color:#fff">{{ ordi.os or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Kernel</td><td style="color:#fff" class="mono">{{ ordi.kernel or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Architecture</td><td style="color:#fff">{{ ordi.arch or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Desktop</td><td style="color:#fff">{{ ordi.desktop or '—' }}</td></tr>
+            <tr><td style="color:var(--muted)">Window Manager</td><td style="color:#fff">{{ ordi.wm or '—' }}</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Employés assignés</div>
+        {% if ordi.employees %}
+            {% for emp in ordi.employees %}
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--border);">
+                <span style="color:#fff; font-size:13.5px;">{{ emp.first_name }} {{ emp.family_name }}</span>
+                <a href="/employee/{{ emp.id }}/manage" class="btn btn-ghost" style="padding:4px 10px; font-size:12px;">Gérer</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color:var(--muted); font-size:13px;">Aucun employé assigné.</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title">Partitions</div>
+    <table>
+        <thead>
+            <tr><th>Nom</th><th>Type FS</th><th>Taille</th><th>Utilisé</th><th>Point de montage</th></tr>
+        </thead>
+        <tbody>
+            {% for partition in ordi.partitions %}
+            <tr>
+                <td style="color:#fff" class="mono">{{ partition.nom }}</td>
+                <td style="color:#fff">{{ partition.fstype }}</td>
+                <td style="color:#fff">{{ partition.total_size }}</td>
+                <td style="color:#fff">{{ partition.used_space }}</td>
+                <td style="color:#fff" class="mono">{{ partition.mountpoint }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center; color:var(--muted); padding:24px;">Aucune partition.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="display:flex; gap:10px;">
+    <a href="/ordis" class="btn btn-ghost">← Retour</a>
+    <a href="/ordi/{{ ordi.id }}/delete" class="btn btn-danger" onclick="return confirm('Supprimer cet ordinateur ?')">Supprimer</a>
+</div>
+{% endblock %}
